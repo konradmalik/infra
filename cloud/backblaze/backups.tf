@@ -1,23 +1,3 @@
-terraform {
-  required_version = ">= 1.10"
-  required_providers {
-    b2 = {
-      source  = "Backblaze/b2"
-      version = "~> 0.15.0"
-    }
-  }
-
-  backend "s3" {
-    bucket       = "konradmalik-infra"
-    key          = "terraform-state/backblaze"
-    region       = "eu-central-1"
-    use_lockfile = true
-  }
-}
-
-provider "b2" {
-}
-
 resource "b2_bucket" "backups" {
   bucket_name = "backups-km"
   bucket_type = "allPrivate"
@@ -54,7 +34,7 @@ resource "b2_application_key" "backups_key" {
   ]
 }
 
-output "application_key" {
+output "backups_key" {
   value     = b2_application_key.backups_key.application_key
   sensitive = true
 }

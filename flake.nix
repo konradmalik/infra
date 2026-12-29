@@ -31,7 +31,6 @@
         default = pkgs.mkShell {
           name = "infra";
           packages = with pkgs; [
-            awscli2
             terraform
           ];
         };

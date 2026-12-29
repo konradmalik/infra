@@ -8,5 +8,5 @@ Just my personal terraform.
 
 ## Requirements
 
-- aws cli
-    - remember to run `aws login` and `aws configure`
+- backblaze b2 application key, see `.env.example`
+    - terraform state is also in b2, so the same key has to be exported as `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY`
