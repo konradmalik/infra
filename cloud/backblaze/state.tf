@@ -7,6 +7,11 @@ resource "b2_bucket" "state" {
     algorithm = "AES256"
   }
 
+  lifecycle_rules {
+    file_name_prefix             = ""
+    days_from_hiding_to_deleting = 90
+  }
+
   lifecycle {
     prevent_destroy = true
   }
